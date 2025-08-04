@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penyimpan Link</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+        }
+        .link-card {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .link-card a {
+            text-decoration: none;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .link-card p {
+            margin: 5px 0 0;
+            color: #555;
+        }
+        form {
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px 0;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Penyimpan Link</h1>
+        <p>Simpan dan akses link favoritmu dengan mudah</p>
+    </header>
+
+    <div class="container">
+        <form id="linkForm">
+            <input type="text" id="linkTitle" placeholder="Judul Website" required>
+            <input type="url" id="linkUrl" placeholder="URL Website (https://...)" required>
+            <button type="submit">Tambah Link</button>
+        </form>
+
+        <div id="linkList"></div>
+    </div>
+
+    <script>
+        const linkForm = document.getElementById('linkForm');
+        const linkList = document.getElementById('linkList');
+
+        document.addEventListener('DOMContentLoaded', loadLinks);
+
+        linkForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const title = document.getElementById('linkTitle').value;
+            const url = document.getElementById('linkUrl').value;
+
+            const newLink = { title, url };
+
+            let links = JSON.parse(localStorage.getItem('links')) || [];
+            links.push(newLink);
+            localStorage.setItem('links', JSON.stringify(links));
+
+            addLinkToDOM(newLink);
+
+            linkForm.reset();
+        });
+
+        function loadLinks() {
+            let links = JSON.parse(localStorage.getItem('links')) || [];
+            links.forEach(link => addLinkToDOM(link));
+        }
+
+        function addLinkToDOM(link) {
+            const card = document.createElement('div');
+            card.className = 'link-card';
+            card.innerHTML = `
+                <a href="${link.url}" target="_blank">${link.title}</a>
+                <p>${link.url}</p>
+            `;
+            linkList.appendChild(card);
+        }
+    </script>
+</body>
+  </html>
